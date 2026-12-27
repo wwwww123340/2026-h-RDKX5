@@ -1,0 +1,49 @@
+{
+  "baseline_mm": -18.724,
+  "pwm_samples": 39407,
+  "ab_events": 169,
+  "reordered": 2,
+  "events": [
+    {
+      "displacement_mm": 0.3,
+      "seq": 400,
+      "read_s": 13.2905,
+      "x_mm": -18.281,
+      "deg_at_read": 4.432,
+      "deg_50ms_before": 4.363,
+      "deg_100ms_before": 4.46
+    },
+    {
+      "displacement_mm": 0.5,
+      "seq": 401,
+      "read_s": 13.3225,
+      "x_mm": -18.129,
+      "deg_at_read": 4.595,
+      "deg_50ms_before": 4.397,
+      "deg_100ms_before": 4.358
+    },
+    {
+      "displacement_mm": 1.0,
+      "seq": 404,
+      "read_s": 13.4227,
+      "x_mm": -17.652,
+      "deg_at_read": 5.309,
+      "deg_50ms_before": 4.969,
+      "deg_100ms_before": 4.599
+    },
+    {
+      "displacement_mm": 18.724,
+      "seq": 419,
+      "read_s": 13.923,
+      "x_mm": 0.511,
+      "deg_at_read": 5.827,
+      "deg_50ms_before": 5.841,
+      "deg_100ms_before": 5.836
+    }
+  ],
+  "start_side": "left",
+  "early_to_1mm_s": 0.1322,
+  "to_center_s": 0.6324,
+  "from_1mm_to_center_s": 0.5002,
+  "center_speed_mm_s": 64.83
+}

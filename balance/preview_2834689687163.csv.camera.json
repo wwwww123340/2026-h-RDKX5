@@ -1,0 +1,25 @@
+{
+  "captured": 24,
+  "inferred": 23,
+  "camera_fps": 29.98,
+  "sources": {
+    "both": 5,
+    "cv": 18
+  },
+  "yolo_calls": 5,
+  "p50_read_to_result_ms": 18.19,
+  "inference_fps": 30.92,
+  "status": {
+    "ok": 23
+  },
+  "skipped_before_inference": 0,
+  "pending_at_shutdown": 1,
+  "capture_gaps_over_50ms": 0,
+  "p95_read_to_result_ms": 37.46,
+  "median_mm": -30.543,
+  "std_mm": 0.044,
+  "consumer_reads": 20,
+  "simulated_delay_ms": 0,
+  "hybrid": true,
+  "profile": "medium"
+}

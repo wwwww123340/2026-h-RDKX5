@@ -1,0 +1,15 @@
+{
+  "rows": 1331,
+  "yolo_only_valid": 1246,
+  "hybrid_valid": 1262,
+  "extra_candidates": 16,
+  "previously_valid_rejected": 0,
+  "simulated_yolo_calls": 359,
+  "sources": {
+    "both": 268,
+    "cv": 983,
+    "yolo": 11,
+    "prediction": 4,
+    "lost": 65
+  }
+}

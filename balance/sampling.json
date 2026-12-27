@@ -1,0 +1,25 @@
+{
+  "left": {
+    "source": "6069268147310",
+    "start_mm": 1.36,
+    "start_duty_pct": 59.09003,
+    "threshold_s": 99.754,
+    "detection_mm": 0.18,
+    "duty_pct": 56.46221,
+    "shaft_deg": -9.46,
+    "missing_events": 1,
+    "out_of_order": 6
+  },
+  "right": {
+    "source": "6192511198095",
+    "start_mm": 0.24,
+    "start_duty_pct": 59.599605,
+    "threshold_s": 7.282,
+    "detection_mm": 1.62,
+    "duty_pct": 61.5241,
+    "shaft_deg": 6.928,
+    "missing_events": 0,
+    "out_of_order": 53
+  },
+  "midpoint_pct": 58.993155
+}

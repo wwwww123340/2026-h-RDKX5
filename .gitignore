@@ -1,0 +1,50 @@
+# ---- 本地实测、分析结果与工作日志（只留本机，不上传 GitHub） ----
+/evidence/
+/tmp_analysis/
+.workbuddy/
+
+# 第三方教程视频超过 GitHub 单文件限制，只留本机
+*.mp4
+
+# ---- Python / 测试与构建产物 ----
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.so
+*.o
+*.a
+*.log
+*.tmp
+
+# ---- 板端运行期生成 ----
+balance/trial_*.csv*
+balance/home_*.csv*
+balance/release_*.edges
+balance/serial_balance.log
+
+# 回归测试和 replay_guard.py 使用的压缩样本（见 README.md）
+!balance/home_2202748504801.csv
+!balance/home_2202748504801.edges
+!balance/home_2202748504801.timing.csv
+!balance/release_380829103015.vision.csv
+!balance/release_380829103015.edges
+!balance/release_2755758918054.vision.csv
+!balance/release_2755758918054.edges
+!balance/release_2755758918054.json
+!balance/level_capture.vision.csv
+!balance/hybrid_roll_v2.vision.csv
+
+# ---- 操作系统与编辑器 ----
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+
+# ---- 临时锁文件 / 密钥（防误传） ----
+~$*
+*.pem
+*.key
+.env

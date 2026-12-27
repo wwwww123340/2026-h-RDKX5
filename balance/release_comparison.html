@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>钢珠过线与电机回平时间对比</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f7;color:#192e43;font:15px/1.6 "Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{margin:auto;max-width:1120px;padding:28px 28px 46px}h1{font-size:29px;letter-spacing:-.6px;margin:4px 0}h2{font-size:18px;margin:0 0 8px}small,p{color:#51667a;margin:5px 0 10px}small{font-size:13px}
+section{padding:20px 24px;background:white;border:1px solid #dfe6eb;border-radius:12px;margin-top:16px}
+.grid{display:grid;grid-template-columns:2fr 1fr;gap:26px;align-items:center}
+header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}header b{font-size:13px;color:#007268}
+button{font:inherit;cursor:pointer;border-radius:5px;background:#f4f7fa;border:1px solid #ccd7df;color:#173850;font-size:13px;padding:4px 10px;margin:2px}
+button[aria-pressed=true]{background:#173850;color:white;border-color:#173850}
+svg{display:block;width:100%;height:auto}text{font:13px "Microsoft YaHei",sans-serif;fill:#526678}
+table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:right;font-size:14px}td,th{padding:7px 12px;border-bottom:1px solid #e7edf1}th{color:#526678;background:#f4f7fa;font-size:13px}td:first-child,th:first-child{text-align:left}tr:last-child td{border-bottom:none}tr.active{background:#edf5f8}
+.bar{height:7px;border-radius:4px;background:#ebeff3;margin-bottom:9px}.bar i{display:block;height:100%;border-radius:4px;background:#244963}
+strong{font-size:25px}aside{border-left:1px solid #dae2e7;padding-left:22px}.orange{color:#af4a00}.scroll{overflow:auto}
+@media(max-width:790px){main{padding:13px}section{padding:15px}.grid{grid-template-columns:1fr;gap:5px}aside{padding:10px 0 0;border:none;border-top:1px solid #dae2e7}h1{font-size:23px}}
+</style>
+<main><header><b>RDK X5　杆球平衡实验</b><small>驱动断电手调　/　左右各 3 次</small></header>
+<h1>钢珠过线与电机回平时间对比</h1>
+<p>从钢珠向中线移动满 1 mm 开始计时。六次中有五次到达中线的时间，短于电机从约 3.2° 回到水平附近所需的时间。</p>
+<section><header><h2>球心相对红线的位置</h2><div id="switches"></div></header>
+<div class="grid"><div><svg id="plot" viewBox="0 0 650 302" role="img" aria-label="六次手调钢珠轨迹图，横轴毫秒，纵轴毫米"></svg>
+<small>绿色从左侧起步，蓝色从右侧起步。浅绿带为 ±5 mm 目标区。橙色虚线标出右侧第 3 次。点击试次查看单条曲线。</small></div>
+<aside><h2 id="which"></h2><strong id="result"></strong><p id="desc"></p>
+<h2>此前电机回平实测</h2><div id="motor"></div><small>从首次反向脉冲请求，到连续 5 个轴角读数在 ±0.3° 内的第一个读数。回平后仍可能需要反向制动。</small></aside></div></section>
+<section><h2>六次手调记录</h2><div class="scroll"><table><thead><tr><th>试次</th><th>起点 mm</th><th>位移 0.3 mm 时轴角</th><th>位移 1 mm 时轴角</th><th>到过线 ms</th><th>过线速度 mm/s</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p><b class="orange">右 3 的轴角和过线速度明显偏大。</b> 这次实测保留供复查。右 2 曾先微动约 0.3 mm 后短暂停留，所以统一用位移 1 mm 比较时间。轴角取自相机读帧时刻附近的编码器数据，不能直接作为起滚阈值或电机指令。</p>
+<small>球位和速度向右为正，正轴角表示右端下降。各位移事件取连续 3 帧达到阈值的首帧。过线速度由过线帧及前后各 2 帧拟合。只展示起滚附近的连续实测区间。手调与电机试验来自不同轮次，时间对比用于评估风险，不能直接推算电机制动距离。</small>
+</section></main>
+<script>
+const runs=[{"id": "2755758918054", "label": "左1", "start": -18.724, "early": 4.432, "deg": 5.309, "duration": 500.2, "velocity": 64.83, "series": [[-229.6, -18.618], [-200.3, -18.589], [-164.2, -18.429], [-132.2, -18.281], [-100.2, -18.129], [-54.9, -18.065], [-29.1, -17.939], [0.0, -17.652], [35.7, -17.216], [70.0, -16.676], [104.4, -15.917], [136.1, -15.164], [167.7, -14.162], [199.9, -13.147], [235.8, -12.033], [270.4, -10.824], [299.8, -9.438], [338.0, -8.127], [370.1, -6.592], [399.7, -4.953], [445.2, -3.301], [471.0, -1.397], [500.2, 0.511], [535.7, 2.592], [567.8, 4.768], [602.4, 7.23], [635.7, 9.666]]}, {"id": "522194742985", "label": "左2", "start": -18.723, "early": 6.981, "deg": 7.226, "duration": 436.9, "velocity": 72.5, "series": [[-231.9, -18.727], [-195.6, -18.708], [-165.0, -18.726], [-130.4, -18.635], [-99.3, -18.601], [-68.0, -18.306], [-32.0, -18.004], [0.0, -17.491], [33.8, -16.961], [68.0, -16.172], [102.2, -15.373], [132.0, -14.389], [168.0, -13.26], [205.2, -12.022], [234.4, -10.587], [268.0, -9.016], [300.0, -7.627], [332.0, -5.751], [378.6, -3.846], [408.9, -1.848], [436.9, 0.214], [467.9, 2.478], [500.0, 4.928], [533.9, 7.443], [567.9, 10.045], [602.2, 12.763], [631.9, 15.504]]}, {"id": "576873286064", "label": "左3", "start": -17.893, "early": 7.322, "deg": 7.398, "duration": 431.0, "velocity": 67.82, "series": [[-232.9, -17.938], [-203.4, -17.973], [-167.3, -17.991], [-135.4, -17.958], [-101.3, -17.986], [-67.4, -17.682], [-31.1, -17.271], [0.0, -16.705], [32.7, -16.101], [66.4, -15.152], [97.0, -14.246], [132.6, -13.142], [164.7, -11.813], [196.6, -10.374], [230.9, -8.965], [264.7, -7.583], [296.6, -5.928], [328.6, -4.22], [364.6, -2.325], [399.0, -0.267], [431.0, 1.894], [464.6, 4.189], [498.8, 6.768], [528.5, 9.353], [576.3, 12.052], [602.0, 14.811], [631.0, 17.501]]}, {"id": "315798588992", "label": "右1", "start": 19.457, "early": -7.375, "deg": -7.449, "duration": 435.9, "velocity": -69.93, "series": [[-232.1, 19.381], [-196.8, 19.403], [-164.1, 19.431], [-132.1, 19.302], [-100.1, 19.154], [-64.1, 19.179], [-28.9, 18.885], [0.0, 18.444], [38.3, 17.985], [70.7, 17.237], [100.4, 16.295], [146.2, 15.397], [171.8, 14.229], [202.8, 12.756], [235.9, 11.088], [270.3, 9.349], [305.5, 7.474], [336.5, 5.569], [367.9, 3.577], [399.9, 1.232], [435.9, -1.093], [469.9, -3.47], [502.4, -5.933], [535.9, -8.447], [567.9, -11.128], [599.9, -13.914], [644.2, -16.587]]}, {"id": "380829103015", "label": "右2", "start": 20.003, "early": -1.757, "deg": -7.439, "duration": 397.7, "velocity": -73.68, "series": [[-235.4, 19.732], [-202.3, 19.701], [-170.2, 19.698], [-138.3, 19.649], [-102.2, 19.519], [-67.3, 19.472], [-38.3, 19.188], [0.0, 18.809], [29.8, 18.06], [61.7, 17.154], [109.7, 16.161], [135.4, 14.936], [164.1, 13.64], [197.7, 12.082], [229.7, 10.257], [264.2, 8.33], [297.7, 6.378], [331.9, 4.228], [361.8, 1.987], [397.7, -0.502], [432.9, -3.009], [464.0, -5.637], [493.8, -8.507], [531.9, -11.311], [564.0, -14.283], [598.7, -17.388], [630.7, -20.416]]}, {"id": "449316297801", "label": "右3", "start": 19.904, "early": -15.053, "deg": -15.077, "duration": 297.5, "velocity": -105.38, "series": [[-234.4, 19.773], [-202.4, 19.749], [-167.9, 19.783], [-134.6, 19.784], [-102.5, 19.799], [-70.5, 19.625], [-34.4, 19.393], [0.0, 18.619], [29.5, 17.546], [65.5, 16.086], [99.7, 14.332], [129.6, 12.237], [177.4, 9.877], [203.2, 7.282], [231.9, 4.441], [265.5, 1.316], [297.5, -2.177], [332.9, -5.864], [365.4, -9.59], [399.6, -13.499], [431.7, -17.465], [465.5, -21.477], [499.8, -25.592], [532.1, -29.561], [565.4, -33.736], [599.5, -37.756], [631.7, -41.362]]}],motors=[{"id": "2365324067490", "angle": 2.44, "ms": 361.7}, {"id": "2534784264688", "angle": 3.31, "ms": 482.3}, {"id": "2668454921051", "angle": 3.22, "ms": 468.8}];
+const durations=runs.map(r=>r.duration).sort((a,b)=>a-b);
+const mid=Math.round((durations[2]+durations[3])*5)/10;
+const by=id=>document.getElementById(id),color=i=>i==5?'#c85a13':i<3?'#008077':'#305dbc',fmt=(n,k)=>(n>0?'+':'')+n.toFixed(k);
+let svg='',X=t=>55+(t+250)*.635,Y=x=>139-x*3;
+function line(x,y,xx,yy,c){return '<path d="M'+x+' '+y+' L'+xx+' '+yy+'" stroke="'+c+'"/>'}
+function label(x,y,t,a='middle'){return '<text x="'+x+'" y="'+y+'" text-anchor="'+a+'">'+t+'</text>'}
+svg+='<rect x="55" y="'+Y(5)+'" width="571.5" height="30" fill="#e1f4ed"/>';
+for(const x of [-40,-20,0,20,40])svg+=line(55,Y(x),626,Y(x),x?'#dae4ea':'#7d958a')+label(46,Y(x)+5,x,'end');
+for(const t of [-200,0,100,200,300,400,500,600])svg+=line(X(t),19,X(t),259,t?'#e4eaef':'#788897')+label(X(t),279,t);
+svg+=label(10,12,'mm','start')+label(625,297,'时间 ms','end');
+by('motor').innerHTML=motors.map(m=>'<div title="'+m.id+'">'+m.angle.toFixed(2)+'° 起步 <b style="float:right">'+m.ms.toFixed(1)+' ms</b></div><div class="bar"><i style="width:'+m.ms/6+'%"></i></div>').join('');
+by('rows').innerHTML=runs.map((r,i)=>'<tr title="release_'+r.id+'"><td style="color:'+color(i)+'"><b>'+r.label+'</b></td><td>'+fmt(r.start,2)+'</td><td>'+fmt(r.early,2)+'°</td><td>'+fmt(r.deg,2)+'°</td><td>'+r.duration.toFixed(1)+'</td><td>'+fmt(r.velocity,1)+'</td></tr>').join('');
+function draw(j){
+ let chart=svg;
+ runs.forEach((r,i)=>{
+ if(j>=0&&i!==j)return;
+ chart+='<polyline points="'+r.series.map(([t,x])=>X(t)+','+Y(x)).join(' ')+'" stroke="'+color(i)+'" fill="none" stroke-width="'+(j<0?2.1:3)+'" '+(i==5?'stroke-dasharray="6 4"':'')+'><title>'+r.label+'</title></polyline>';
+ if(j==i)chart+=line(X(r.duration),19,X(r.duration),259,color(i))+label(X(r.duration),13,r.duration+' ms')
+ });
+ by('plot').innerHTML=chart;
+ by('which').textContent=j<0?'移动满 1 mm 至过线的中位时间':runs[j].label+'　移动满 1 mm 至过线';
+ by('result').textContent=(j<0?mid:runs[j].duration).toFixed(1)+' ms';
+ by('desc').textContent=j<0?'六次范围为 '+durations[0]+'～'+durations[5]+' ms。手调越线时间不等于电机控制下的稳定回中时间。':'起点 '+fmt(runs[j].start,2)+' mm，过线速度 '+fmt(runs[j].velocity,1)+' mm/s。';
+ [...by('switches').children].forEach((b,i)=>b.setAttribute('aria-pressed',i-1===j));
+ [...by('rows').children].forEach((tr,i)=>tr.classList.toggle('active',i===j));
+}
+['全部',...runs.map(r=>r.label)].forEach((s,i)=>{let b=document.createElement('button');b.textContent=s;b.onclick=()=>draw(i-1);by('switches').appendChild(b)});
+draw(-1)
+</script></html>

@@ -1,0 +1,31 @@
+{
+  "captured": 1203,
+  "inferred": 1199,
+  "camera_fps": 29.94,
+  "sources": {
+    "both": 216,
+    "cv": 856,
+    "yolo": 4,
+    "prediction": 2,
+    "lost": 121
+  },
+  "yolo_calls": 343,
+  "p50_read_to_result_ms": 17.93,
+  "inference_fps": 29.9,
+  "status": {
+    "ok": 1076,
+    "prediction": 2,
+    "no_detection": 70,
+    "filtered": 51
+  },
+  "skipped_before_inference": 2,
+  "pending_at_shutdown": 2,
+  "capture_gaps_over_50ms": 0,
+  "p95_read_to_result_ms": 37.54,
+  "median_mm": 2.582,
+  "std_mm": 19.331,
+  "consumer_reads": 1198,
+  "simulated_delay_ms": 0,
+  "hybrid": true,
+  "profile": "medium"
+}

@@ -1,0 +1,18 @@
+-32 37 Counter({'stable': 47, 'unsettled': 1}) peak steps 131
+-32 40 Counter({'stable': 47, 'unsettled': 1}) peak steps 129
+-32 43 Counter({'stable': 40, 'budget': 4, 'guard': 3, 'unsettled': 1}) peak steps 135
+-32 46 Counter({'stable': 25, 'guard': 11, 'budget': 10, 'unsettled': 2}) peak steps 135
+-32 48 Counter({'stable': 25, 'budget': 11, 'guard': 11, 'unsettled': 1}) peak steps 135
+-32 51 Counter({'stuck': 48}) peak steps 109
+-31 37 Counter({'stable': 47, 'unsettled': 1}) peak steps 127
+-31 40 Counter({'stable': 47, 'unsettled': 1}) peak steps 131
+-31 43 Counter({'stable': 41, 'guard': 4, 'budget': 2, 'unsettled': 1}) peak steps 135
+-31 46 Counter({'stable': 24, 'guard': 11, 'budget': 10, 'unsettled': 3}) peak steps 135
+-31 48 Counter({'stable': 24, 'budget': 11, 'guard': 11, 'unsettled': 2}) peak steps 135
+-31 51 Counter({'stuck': 48}) peak steps 109
+-30 37 Counter({'stable': 46, 'unsettled': 1, 'guard': 1}) peak steps 129
+-30 40 Counter({'stable': 47, 'unsettled': 1}) peak steps 131
+-30 43 Counter({'stable': 39, 'guard': 4, 'budget': 3, 'unsettled': 2}) peak steps 135
+-30 46 Counter({'stable': 23, 'guard': 13, 'budget': 10, 'unsettled': 2}) peak steps 135
+-30 48 Counter({'stable': 24, 'guard': 13, 'budget': 10, 'unsettled': 1}) peak steps 135
+-30 51 Counter({'stuck': 48}) peak steps 109
