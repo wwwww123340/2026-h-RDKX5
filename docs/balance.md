@@ -1,6 +1,6 @@
 # RDK X5 杆球平衡实验
 
-> 目录说明：控制/视觉/硬件/入口源码在 `src/` 对应分类目录；Windows 上位机在 `upper_computer/`；接口和实验文档在 `docs/`；`third_party/` 为驱动厂商手册（教程视频仅本机）。完整的实测截图、原始遥测和对比图仅保留本机 `evidence/`（`tmp_analysis/` 是历史归档名，不是仿真目录），默认不上传 GitHub。
+> 目录说明：控制/视觉/硬件/入口源码在 `src/` 对应分类目录；Windows 上位机在 `upper_computer/`；接口和实验文档在 `docs/`；驱动厂商手册/教程/视频仅保留本机（不上传 GitHub，可在厂商渠道获取）。完整的实测截图、原始遥测和对比图仅保留本机 `evidence/`（`tmp_analysis/` 是历史归档名，不是仿真目录），默认不上传 GitHub。
 
 ## 可选极速序列（v6）
 

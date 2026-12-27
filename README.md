@@ -17,7 +17,7 @@
 | 服务与脚本 | `services/` | `beam-home.service`、`serial-control.service` | systemd 单元；板端约定部署到 `/root/beam_balance` |
 | 数据与模型 | `data/` | `model/steel_ball_yolo11n_640_nv12.bin`、`fixtures/`、`reports/` | 模型、回归用压缩样本和摘要报告 |
 | 文档 | `docs/` | `balance.md`、`return_study.md`、`design/*.md|*.docx`、`hardware/杆球平衡接口分配.md` | 设计变更、测试记录、接线与接口 |
-| 第三方资料 | `third_party/` | D36A 手册/参数表、MS42CG 手册 | 驱动厂商资料；**驱动教程和视频不上传 GitHub**，本机归档在 `evidence/driver_tutorials/` |
+| 驱动教程与手册 | 仅本机 `evidence/driver_tutorials/` | D36A 手册/教程视频、MS42CG 手册、参数表 | **不上传 GitHub**，`.gitignore` 排除；可从厂商获取 |
 | 本地证据 | `evidence/` | `balance/`、`tmp_analysis/`、`work_logs/` | `.gitignore` 排除；保留实测曲线、日志、截图与分析图表，仅供本机复核 |
 
 ## 板端部署与运行
@@ -52,7 +52,7 @@ python -B src/tools/replay_guard.py
 
 ## 完整实测归档（仅本机）
 
-`evidence/balance/` 和 `evidence/tmp_analysis/` 保存现场 CSV、步进/编码器遥测、历史截图、对比图和 HTML 图表。其中 `evidence/tmp_analysis/` **不是仿真程序**：它主要是真实试验产生的日志/截图及内嵌曲线的交互式对比页；仿真/参数复算代码是 `src/analysis/*.py` 和 `src/control/single_study.py`。`evidence/work_logs/` 是工作日志备份。`evidence/driver_tutorials/` 放两份超过 GitHub 单文件限制的 D36A 教程视频（约 54 MB 和 114 MB）。以上均在 `.gitignore` 中排除，**不会上传 GitHub**。
+`evidence/balance/` 和 `evidence/tmp_analysis/` 保存现场 CSV、步进/编码器遥测、历史截图、对比图和 HTML 图表。其中 `evidence/tmp_analysis/` **不是仿真程序**：它主要是真实试验产生的日志/截图及内嵌曲线的交互式对比页；仿真/参数复算代码是 `src/analysis/*.py` 和 `src/control/single_study.py`。`evidence/work_logs/` 是工作日志备份。`evidence/driver_tutorials/` 放两份超过 GitHub 单文件限制的 D36A 教程视频（约 54 MB 和 114 MB）。另外 `evidence/driver_tutorials/` 保存全部驱动厂商教程、视频、手册与参数表（约 184 MB），不属于仓库代码，`*.pdf`/`*.xlsx`/`*.mp4` 和整个 `evidence/` 均被 `.gitignore` 排除，**不会上传 GitHub**。
 
 ## 上位机（Windows）
 
@@ -60,4 +60,4 @@ python -B src/tools/replay_guard.py
 
 ## 文档与第三方许可
 
-详细算法和测试见 [平衡控制说明](docs/balance.md)、[回中研究](docs/return_study.md)、[变更说明](docs/design/杆球平衡_开机自动回正变更说明_20261225.md) 与 [接口分配](docs/hardware/杆球平衡接口分配.md)。`third_party/` 中的驱动手册与参数表版权归原厂；作者自写代码未声明许可证，公开发布前可按需要增加 LICENSE。YOLO/Ultralytics、RDK X5、CanMV/K230、D36A 等组件或商标归各自权利人所有。
+详细算法和测试见 [平衡控制说明](docs/balance.md)、[回中研究](docs/return_study.md)、[变更说明](docs/design/杆球平衡_开机自动回正变更说明_20261225.md) 与 [接口分配](docs/hardware/杆球平衡接口分配.md)。驱动手册与教程视频不纳入仓库（见 `evidence/driver_tutorials/` 本机归档，版权归原厂）；作者自写代码未声明许可证，公开发布前可按需要增加 LICENSE。YOLO/Ultralytics、RDK X5、CanMV/K230、D36A 等组件或商标归各自权利人所有。

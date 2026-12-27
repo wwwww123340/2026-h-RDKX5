@@ -7,6 +7,12 @@
 *.mp4
 **/*.mp4
 
+# 驱动厂商教程、视频、手册和参数表只保留本机，不上传 GitHub
+*.pdf
+*.xlsx
+*.docx
+third_party/
+
 # ---- Python / 测试与构建产物 ----
 __pycache__/
 *.py[cod]

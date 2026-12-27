@@ -55,7 +55,7 @@ import time
 from pathlib import Path
 from control.servo import single_bias_limit
 
-ROOT = Path(__file__).resolve().parents[2]  # 仓库/部署根目录
+ROOT = Path(__file__).resolve().parents[2]  # repository/deployment root
 DEVICE = os.environ.get('BALL_CTL_DEVICE', '/dev/ttyS0')
 IDLE_STOP = 5.0
 BALANCE_SECONDS = 10

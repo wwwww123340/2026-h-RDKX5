@@ -21,7 +21,7 @@ from collections import deque
 from contextlib import contextmanager
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]  # 仓库/部署根目录（板端含 encoder、service）
+ROOT = Path(__file__).resolve().parents[2]  # repository/deployment root
 
 # Median of 120 stable PWM readings in level_capture.csv. This is the
 # user-selected shaft reference, independent of the optical 0 mm mark.
